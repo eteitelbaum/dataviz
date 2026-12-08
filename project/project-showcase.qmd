@@ -10,7 +10,7 @@ Final projects from PSC/DATS 2102, Fall 2026. Click a title to open the project 
 | Student | Project | Description |
 |:--------|:--------|:------------|
 | Grace Ani | [Income and Voter Turnout in the 2024 Presidential Election](https://01a251dd-114a-ef30-1c22-c6133381a27b.share.connect.posit.cloud/) | Whether higher family income goes with higher voter registration and turnout in 2024, using Census survey data. |
-| Sara Brand | [Mail Voting Policies by State](https://01a253f4-69b2-115d-e648-c55adedd40c9.share.connect.posit.cloud/) | An interactive map of which states offer no-excuse absentee voting, online absentee portals, postage-paid election mail and all-mail elections. |
+| Sara Brand and Bella Klemm | [Mail Voting Policies by State](https://01a253f4-69b2-115d-e648-c55adedd40c9.share.connect.posit.cloud/) | An interactive map of which states offer no-excuse absentee voting, online absentee portals, postage-paid election mail and all-mail elections. |
 | Hayden Clary | [The Supreme Court's Docket and Constitutional Focus](https://01a251a5-24e1-98c1-94bf-f6f71bf6f8cf.share.connect.posit.cloud/) | How many cases the Supreme Court decided each term from 1946 to 2025, and which parts of the Constitution they involved. |
 | Patrick Curtin | [Democracy and Development](https://01a23c90-29fe-1b7d-cc83-2ed39a2994cb.share.connect.posit.cloud/) | Tests Lipset's modernization theory against V-Dem and World Bank measures of democracy, development and economic inequality, 1990 to 2019. |
 | Shengyuan Fang | [Who Has Raised Military Spending the Most Since 2000?](https://01a25372-4a81-40ac-d038-3dd8ba724c54.share.connect.posit.cloud/) | Military spending trends and rankings since 2000, in constant 2024 dollars and as a share of GDP, using SIPRI data. |
