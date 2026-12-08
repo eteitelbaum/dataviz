@@ -1,0 +1,13 @@
+---
+title: "Student Projects"
+toc: false
+---
+
+Final projects from PSC/DATS 2102, Fall 2026. Click a title to open the project on Posit Connect Cloud.
+
+| Student | Project | Description |
+|:--------|:--------|:------------|
+| Hayden Clary | [The Supreme Court's Docket and Constitutional Focus](https://01a251a5-24e1-98c1-94bf-f6f71bf6f8cf.share.connect.posit.cloud/) | How many cases the Supreme Court decided each term from 1946 to 2025, and which parts of the Constitution they involved. |
+| Grace Ani | [Income and Voter Turnout in the 2024 Presidential Election](https://01a251dd-114a-ef30-1c22-c6133381a27b.share.connect.posit.cloud/) | Whether higher family income goes with higher voter registration and turnout in 2024, using Census survey data. |
+| Gabrielle Gilberti | [DCPS School Boundary Map & Analysis](https://01a23293-d6fd-1be3-63d3-4b427e7ca91e.share.connect.posit.cloud/) | How school climate, academic achievement and school choice participation relate across DCPS elementary and middle schools. |
+| Layan Sayyad | [The Human Impact of the Genocide in Gaza](https://01a25273-cfa8-6416-dd3b-b6f8a83d365c.share.connect.posit.cloud/) | How reported deaths and injuries in Gaza since October 2023 changed over time and across demographic groups, using Tech for Palestine and UN OCHA data. |

@@ -119,6 +119,8 @@ website:
             text: "Final Project"
           - href: project/project-datasets.qmd
             text: "Datasets"
+          - href: project/project-showcase.qmd
+            text: "Student Projects"
       - section: "Course Topics"
         contents:
           - href: modules/getting-started-1.qmd

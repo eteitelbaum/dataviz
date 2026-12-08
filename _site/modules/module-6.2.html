@@ -537,6 +537,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Datasets</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/project-showcase.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Student Projects</span></a>
+  </div>
+</li>
       </ul>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -719,6 +725,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-3-publish-on-connect-cloud" id="toc-step-3-publish-on-connect-cloud" class="nav-link" data-scroll-target="#step-3-publish-on-connect-cloud">Step 3: Publish on Connect Cloud</a></li>
   </ul>
 </li>
+  <li><a href="#getting-your-public-link" id="toc-getting-your-public-link" class="nav-link" data-scroll-target="#getting-your-public-link">Getting your public link</a></li>
   <li><a href="#authoring-a-report-in-quarto" id="toc-authoring-a-report-in-quarto" class="nav-link" data-scroll-target="#authoring-a-report-in-quarto">Authoring a report in Quarto</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   <li><a href="#sharing-your-project-folder" id="toc-sharing-your-project-folder" class="nav-link" data-scroll-target="#sharing-your-project-folder">Sharing your project folder</a></li>
@@ -753,7 +760,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Packages:</strong> <code>shiny</code>, <code>quarto</code>, <code>rsconnect</code>, <code>renv</code></p>
-<p><strong>Functions:</strong> <code>rsconnect::writeManifest()</code>, <code><a href="https://rdrr.io/r/base/Sys.getenv.html">Sys.getenv()</a></code>, <code><a href="https://rstudio.github.io/renv/reference/init.html">renv::init()</a></code>, <code><a href="https://rstudio.github.io/renv/reference/snapshot.html">renv::snapshot()</a></code></p>
+<p><strong>Functions:</strong> <code><a href="https://rstudio.github.io/rsconnect/reference/writeManifest.html">rsconnect::writeManifest()</a></code>, <code><a href="https://rdrr.io/r/base/Sys.getenv.html">Sys.getenv()</a></code>, <code><a href="https://rstudio.github.io/renv/reference/init.html">renv::init()</a></code>, <code><a href="https://rstudio.github.io/renv/reference/snapshot.html">renv::snapshot()</a></code></p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -847,7 +854,7 @@ Important
 <li>Select the files to upload. Include the essentials—your main file, data files and helper scripts—but not ancillary files like your data prep script or <code>.Rprofile</code>.</li>
 <li>Click <strong>Publish</strong>.</li>
 </ol>
-<p>When it finishes, your project will open in the browser at a URL that looks like <code>https://yourname-project.share.connect.posit.cloud</code>. To update your project later, save your changes (and re-render, for a report) and click <strong>Publish</strong> again.</p>
+<p>When it finishes, your project will open in the browser at a URL that looks like <code>https://01a2...c8a8.share.connect.posit.cloud/</code> (a long ID followed by <code>.share.connect.posit.cloud</code>). This is your public link; see <a href="#getting-your-public-link">Getting your public link</a> below. To update your project later, save your changes (and re-render, for a report) and click <strong>Publish</strong> again.</p>
 </section><section id="positron" class="level3"><h3 class="anchored" data-anchor-id="positron">Positron</h3>
 <p>Positron comes with the <strong>Posit Publisher</strong> extension built in.</p>
 <ol type="1">
@@ -862,7 +869,7 @@ Important
 <section id="step-1-create-a-manifest" class="level3"><h3 class="anchored" data-anchor-id="step-1-create-a-manifest">Step 1: Create a manifest</h3>
 <p>When you publish from GitHub, Connect Cloud needs a list of the packages (and package versions) your project uses. You create this with the <code>writeManifest()</code> function from <code>rsconnect</code>. From your project folder, run:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">rsconnect</span><span class="fu">::</span><span class="fu">writeManifest</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">rsconnect</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/rsconnect/reference/writeManifest.html">writeManifest</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>This creates a file called <code>manifest.json</code>. If you add a package to your project later, run <code>writeManifest()</code> again.</p>
 </section><section id="step-2-push-your-project-to-github" class="level3"><h3 class="anchored" data-anchor-id="step-2-push-your-project-to-github">Step 2: Push your project to GitHub</h3>
@@ -878,7 +885,44 @@ Important
 <li>Leave <strong>Automatically publish on push</strong> on (recommended) and click <strong>Publish</strong>.</li>
 </ol>
 <p>From now on, every time you push a change to <code>main</code>, Connect Cloud will republish your project. If you turned automatic publishing off, click <strong>Republish</strong> on your project’s page instead.</p>
-</section></section><section id="authoring-a-report-in-quarto" class="level2"><h2 class="anchored" data-anchor-id="authoring-a-report-in-quarto">Authoring a report in Quarto</h2>
+</section></section><section id="getting-your-public-link" class="level2"><h2 class="anchored" data-anchor-id="getting-your-public-link">Getting your public link</h2>
+<p>Connect Cloud gives every project two different addresses, and only one of them works for other people:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th></th>
+<th>Looks like</th>
+<th>Who can open it</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<strong>Public link</strong> (share this one)</td>
+<td><code>https://01a25245-471d-....share.connect.posit.cloud/</code></td>
+<td>Anyone</td>
+</tr>
+<tr class="even">
+<td>Dashboard page (don’t share)</td>
+<td><code>https://connect.posit.cloud/yourname/content/01a25245-471d-...</code></td>
+<td>Only you, after logging in</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Don’t copy the address from your browser’s address bar.</strong> Instead, use the <strong>Copy Link</strong> icon, which you can find in either of two places:</p>
+<ul>
+<li>on your project’s dashboard page in Connect Cloud, or</li>
+<li>next to your project in the list of your content on the Connect Cloud <strong>Home</strong> page.</li>
+</ul>
+<p>If you have already copied a dashboard address, you can also convert it by hand: take the long ID after <code>/content/</code> and put it in front of <code>.share.connect.posit.cloud</code>:</p>
+<pre><code>https://connect.posit.cloud/yourname/content/01a25245-471d-a11d-c614-6ba9da5eb8a8
+        ↓
+https://01a25245-471d-a11d-c614-6ba9da5eb8a8.share.connect.posit.cloud/</code></pre>
+<p>Then <strong>test it</strong>: open the public link in a private/incognito browser window, where you are not logged in. If you see your app or report, you are done. If you get a Connect Cloud login page, your project is set to private: open it in your Connect Cloud dashboard, change its access setting so that anyone can view it, and test again.</p>
+</section><section id="authoring-a-report-in-quarto" class="level2"><h2 class="anchored" data-anchor-id="authoring-a-report-in-quarto">Authoring a report in Quarto</h2>
 <p>If you chose the report track, you will write your report as a Quarto document and publish it exactly as described above. A few tips for making it look like a finished piece:</p>
 <ul>
 <li>
@@ -891,24 +935,24 @@ Important
 <strong>Lead with the takeaway.</strong> Tell the reader what to notice in each figure; don’t make them guess.</li>
 </ul>
 <p>Here is a YAML header to start from:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Democracy and Development, 1990-2024"</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your Name(s)"</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> today</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">message</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Democracy and Development, 1990-2024"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your Name(s)"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> today</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">message</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See the <a href="../modules/getting-started-2.html">Quarto and Markdown</a> module and the <a href="https://quarto.org/docs/guide/">Quarto guide</a> for more.</p>
 </section><section id="troubleshooting" class="level2"><h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li>
-<strong>“There is no package called …”</strong>: Make sure every package is loaded with <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> and, if you publish from GitHub, re-run <code>rsconnect::writeManifest()</code> and push again.</li>
+<strong>“There is no package called …”</strong>: Make sure every package is loaded with <code><a href="https://rdrr.io/r/base/library.html">library()</a></code> and, if you publish from GitHub, re-run <code><a href="https://rstudio.github.io/rsconnect/reference/writeManifest.html">rsconnect::writeManifest()</a></code> and push again.</li>
 <li>
 <strong>“Cannot open file …”</strong>: You are using an absolute path, or you didn’t include the data file when you published.</li>
 <li>
@@ -920,7 +964,7 @@ Important
 </section><section id="sharing-your-project-folder" class="level2"><h2 class="anchored" data-anchor-id="sharing-your-project-folder">Sharing your project folder</h2>
 <p>You may also want to share your code with collaborators. The most basic way is to zip your project folder and send it to them. They can place the folder wherever they like and run the app by pressing the “Run App” button or by using the <code><a href="https://rdrr.io/pkg/shiny/man/runApp.html">runApp()</a></code> function, e.g.:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("shiny")</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("shiny")</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/">shiny</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html">runApp</a></span><span class="op">(</span><span class="st">"name-of-app"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>

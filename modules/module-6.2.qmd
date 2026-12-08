@@ -79,7 +79,7 @@ To make this work on your own computer, add a line like `FRED_API_KEY=yourkeyher
 4.  Select the files to upload. Include the essentials---your main file, data files and helper scripts---but not ancillary files like your data prep script or `.Rprofile`.
 5.  Click **Publish**.
 
-When it finishes, your project will open in the browser at a URL that looks like `https://yourname-project.share.connect.posit.cloud`. To update your project later, save your changes (and re-render, for a report) and click **Publish** again.
+When it finishes, your project will open in the browser at a URL that looks like `https://01a2...c8a8.share.connect.posit.cloud/` (a long ID followed by `.share.connect.posit.cloud`). This is your public link; see [Getting your public link](#getting-your-public-link) below. To update your project later, save your changes (and re-render, for a report) and click **Publish** again.
 
 ### Positron
 
@@ -122,6 +122,30 @@ Commit your main file, `manifest.json`, and any data files and helper scripts, t
 7.  Leave **Automatically publish on push** on (recommended) and click **Publish**.
 
 From now on, every time you push a change to `main`, Connect Cloud will republish your project. If you turned automatic publishing off, click **Republish** on your project's page instead.
+
+## Getting your public link
+
+Connect Cloud gives every project two different addresses, and only one of them works for other people:
+
+| | Looks like | Who can open it |
+|---|---|---|
+| **Public link** (share this one) | `https://01a25245-471d-....share.connect.posit.cloud/` | Anyone |
+| Dashboard page (don't share) | `https://connect.posit.cloud/yourname/content/01a25245-471d-...` | Only you, after logging in |
+
+**Don't copy the address from your browser's address bar.** Instead, use the **Copy Link** icon, which you can find in either of two places:
+
+-   on your project's dashboard page in Connect Cloud, or
+-   next to your project in the list of your content on the Connect Cloud **Home** page.
+
+If you have already copied a dashboard address, you can also convert it by hand: take the long ID after `/content/` and put it in front of `.share.connect.posit.cloud`:
+
+```
+https://connect.posit.cloud/yourname/content/01a25245-471d-a11d-c614-6ba9da5eb8a8
+        ↓
+https://01a25245-471d-a11d-c614-6ba9da5eb8a8.share.connect.posit.cloud/
+```
+
+Then **test it**: open the public link in a private/incognito browser window, where you are not logged in. If you see your app or report, you are done. If you get a Connect Cloud login page, your project is set to private: open it in your Connect Cloud dashboard, change its access setting so that anyone can view it, and test again.
 
 ## Authoring a report in Quarto
 
